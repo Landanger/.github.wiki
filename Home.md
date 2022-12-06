@@ -1,1 +1,1 @@
-Welcome to the .github wiki!
+Bienvenus sur la documentation de la librairie!
