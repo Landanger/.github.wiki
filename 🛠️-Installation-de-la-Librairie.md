@@ -56,21 +56,24 @@ Xcopy /E /Y "$(SolutionDir)src\Library\Files" "$(TargetDir)Files\"
 3. Le code suivant devrait apparaître dans votre `.csproj`:
 
 ```xml
-<ItemGroup>
-  <Compile Update="Library\Properties\Resources.Designer.cs">
-    <DesignTime>True</DesignTime>
-    <AutoGen>True</AutoGen>
-    <DependentUpon>Resources.resx</DependentUpon>
-  </Compile>
-</ItemGroup>
+<Import Project="Library/Library.targets" />
 
-<ItemGroup>
-  <EmbeddedResource Update="Library\Properties\Resources.resx">
-    <Generator>PublicResXFileCodeGenerator</Generator>
-    <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-    <CustomToolNamespace>Library.Properties</CustomToolNamespace>
-  </EmbeddedResource>
-</ItemGroup>
+	<PropertyGroup>
+		<SolutionDir>$(MSBuildThisFileDirectory)</SolutionDir>
+	</PropertyGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEventLibrary">
+		<Exec Command="Xcopy /E /Y &quot;$(SolutionDir)src\Library\Files&quot; &quot;$(TargetDir)Files\&quot;" />
+	</Target>
+	
+
+	<ItemGroup>
+	  <Compile Update="Library\Properties\Resources.Designer.cs">
+	    <DesignTime>True</DesignTime>
+	    <AutoGen>True</AutoGen>
+	    <DependentUpon>Resources.resx</DependentUpon>
+	  </Compile>
+	</ItemGroup>
 ```
 
 Et voilà! la librairie est correctement mise en place, vous pouvez y accéder depuis n'importe quel fichier de votre projet en utilisant `using Library;` en début de fichier.
